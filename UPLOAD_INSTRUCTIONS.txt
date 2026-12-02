@@ -1,0 +1,15 @@
+THE GLOW JOURNAL — FIRST BLOG UPLOAD
+
+Upload these two files to the ROOT of your GitHub repository:
+1. fashion-trends-2027.html — new full article page
+2. articles.html — updated Latest Articles listing; it replaces the existing articles.html
+
+Steps:
+1. Open your GitHub repository's Code page.
+2. Click Add file > Upload files (not Create new file).
+3. Select both files from this folder.
+4. Scroll down and click Commit changes.
+5. Wait a minute, open your website, then click Blog / Latest Articles.
+6. Click Read full article on the new fashion post to test it.
+
+Keep index.html and all other existing pages unchanged.
