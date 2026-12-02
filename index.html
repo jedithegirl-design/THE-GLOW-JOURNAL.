@@ -1,475 +1,272 @@
-
-<!DOCTYPE html>
+c<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>The Glow Journal | Fashion, Beauty & Lifestyle</title>
-
-<meta name="description" content="The Glow Journal brings you fashion inspiration, skincare advice, beauty tips, lifestyle stories and shopping guides. Discover your glow.">
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #faf8f4;
-  color: #28251f;
-  font-family: 'DM Sans', sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-header {
-  padding: 25px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e8e1d7;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-nav {
-  display: flex;
-  gap: 25px;
-}
-
-nav a {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-nav a:hover {
-  color: #a48663;
-}
-
-.hero {
-  text-align: center;
-  padding: 85px 20px 55px;
-}
-
-.eyebrow {
-  color: #a48663;
-  letter-spacing: 3px;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 6vw, 70px);
-  margin: 20px 0;
-  line-height: 1.15;
-}
-
-.hero p {
-  color: #777;
-  max-width: 560px;
-  margin: auto;
-  line-height: 1.8;
-}
-
-.featured {
-  margin: 0 7% 80px;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  background: #eee8df;
-}
-
-.featured img {
-  width: 100%;
-  height: 430px;
-  object-fit: cover;
-}
-
-.featured-content {
-  padding: 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.featured-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  line-height: 1.25;
-  margin: 20px 0;
-}
-
-.featured-content p {
-  color: #70695f;
-  line-height: 1.8;
-}
-
-.read-more {
-  display: inline-block;
-  margin-top: 25px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #29251f;
-  width: fit-content;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.section {
-  padding: 35px 7% 80px;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  margin-bottom: 35px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.category-card img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-}
-
-.category-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  margin-top: 12px;
-}
-
-.articles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.article img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-}
-
-.article .eyebrow {
-  display: block;
-  margin-top: 15px;
-}
-
-.article h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  margin: 10px 0;
-}
-
-.article p {
-  color: #777;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.shopping {
-  background: #eee8df;
-  padding: 75px 7%;
-  text-align: center;
-}
-
-.shopping h2,
-.newsletter h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.shopping p,
-.newsletter p {
-  color: #777;
-  margin-bottom: 25px;
-}
-
-.button {
-  display: inline-block;
-  background: #29251f;
-  color: white;
-  padding: 14px 28px;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.newsletter {
-  text-align: center;
-  padding: 80px 20px;
-}
-
-.newsletter input {
-  padding: 15px;
-  width: 280px;
-  max-width: 60%;
-  border: 1px solid #ddd;
-  background: white;
-}
-
-.newsletter button {
-  padding: 15px 25px;
-  border: none;
-  background: #29251f;
-  color: white;
-  cursor: pointer;
-}
-
-footer {
-  background: #29251f;
-  color: white;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-footer p {
-  font-size: 13px;
-  color: #ccc;
-  margin-top: 12px;
-}
-
-@media(max-width: 768px) {
-  header {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  .featured {
-    grid-template-columns: 1fr;
-  }
-
-  .featured img {
-    height: 280px;
-  }
-
-  .featured-content {
-    padding: 30px;
-  }
-
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .articles {
-    grid-template-columns: 1fr;
-  }
-
-  .category-card img {
-    height: 210px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Glow Journal | Fashion, Beauty, Lifestyle & Business</title>
+  <meta name="description" content="Explore fashion and style, beauty and skincare, lifestyle and wellness, money and business ideas, digital products and the latest stories from The Glow Journal.">
+  <meta name="keywords" content="fashion inspiration, beauty tips, skincare, lifestyle, wellness, money, business, digital planners, ebooks">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+    body { background: #faf8f4; color: #28251f; font-family: 'DM Sans', sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    header { position: sticky; top: 0; z-index: 20; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: rgba(250,248,244,.97); border-bottom: 1px solid #e8e1d7; backdrop-filter: blur(10px); }
+    .logo { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 20px; }
+    nav a { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
+    nav a:hover, nav a:focus { color: #a48663; }
+    .hero { text-align: center; padding: 88px 20px 65px; }
+    .eyebrow { color: #a48663; letter-spacing: 2.5px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(42px, 6vw, 72px); margin: 18px 0; line-height: 1.12; font-weight: 500; }
+    .hero p { color: #777; max-width: 620px; margin: auto; line-height: 1.9; }
+    .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-block; background: #29251f; color: white; padding: 13px 23px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid #29251f; transition: .2s ease; }
+    .button:hover { background: #a48663; border-color: #a48663; }
+    .button.secondary { background: transparent; color: #29251f; }
+    .featured { margin: 0 7% 72px; display: grid; grid-template-columns: 1.2fr 1fr; background: #eee8df; }
+    .featured img { width: 100%; height: 420px; object-fit: cover; }
+    .featured-content { padding: 45px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .featured-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3vw, 40px); line-height: 1.2; margin: 17px 0; font-weight: 500; }
+    .featured-content p, .section-intro { color: #70695f; line-height: 1.8; }
+    .read-more { display: inline-block; margin-top: 20px; padding-bottom: 5px; border-bottom: 1px solid #29251f; width: fit-content; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+    .section { padding: 45px 7% 72px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 39px); line-height: 1.2; font-weight: 500; }
+    .section-intro { max-width: 600px; margin-top: 10px; font-size: 14px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .category-card { min-width: 0; }
+    .category-card img { width: 100%; height: 265px; object-fit: cover; transition: transform .35s ease; }
+    .category-card { overflow: hidden; }
+    .category-card:hover img { transform: scale(1.03); }
+    .category-card h3, .article h3, .product-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-top: 12px; font-weight: 500; line-height: 1.3; }
+    .category-card p { color: #777; font-size: 13px; margin-top: 6px; }
+    .articles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .article img { width: 100%; height: 235px; object-fit: cover; }
+    .article .eyebrow { display: block; margin-top: 14px; }
+    .article h3 { font-size: 21px; margin: 8px 0; }
+    .article p { color: #777; font-size: 13px; line-height: 1.75; }
+    .soft-section { background: #f0ebe3; }
+    .money-section { background: #29251f; color: #fff; }
+    .money-section .section-intro, .money-section .article p { color: #d0c8bd; }
+    .money-section .eyebrow { color: #d1b58f; }
+    .money-section .read-more { border-color: #d1b58f; color: #fff; }
+    .money-section .article img { filter: brightness(.88); }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product-card { background: #fff; padding-bottom: 22px; }
+    .product-card img { width: 100%; height: 250px; object-fit: cover; }
+    .product-card .product-copy { padding: 0 18px; }
+    .product-card p { color: #777; font-size: 13px; margin-top: 7px; }
+    .product-card .button { margin: 16px 18px 0; }
+    .note { margin-top: 22px; color: #777; font-size: 12px; }
+    .newsletter { text-align: center; padding: 75px 20px; }
+    .newsletter h2, .shopping h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 40px); margin: 12px 0; font-weight: 500; }
+    .newsletter p, .shopping p { color: #777; margin: 0 auto 22px; max-width: 580px; }
+    .newsletter input { padding: 14px; width: 280px; max-width: 62%; border: 1px solid #ddd; background: white; font: inherit; }
+    .newsletter button { padding: 15px 22px; border: none; background: #29251f; color: white; cursor: pointer; font-size: 11px; letter-spacing: 1px; }
+    footer { background: #29251f; color: white; text-align: center; padding: 38px 20px; }
+    footer .logo { font-size: 23px; }
+    footer p { font-size: 12px; color: #ccc; margin-top: 10px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 11px; color: #e1d8cb; }
+    @media (max-width: 900px) {
+      header { flex-direction: column; gap: 14px; }
+      nav { justify-content: center; }
+      .featured { grid-template-columns: 1fr; }
+      .featured img { height: 320px; }
+      .featured-content { padding: 32px; }
+      .category-grid, .articles, .products { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      header { padding: 16px 5%; }
+      .logo { font-size: 22px; }
+      nav { gap: 10px 14px; }
+      nav a { font-size: 10px; }
+      .hero { padding: 62px 20px 48px; }
+      .featured { margin: 0 5% 48px; }
+      .featured img { height: 245px; }
+      .featured-content { padding: 25px; }
+      .section { padding: 38px 5% 52px; }
+      .section-heading { display: block; }
+      .category-grid, .articles, .products { grid-template-columns: 1fr; gap: 25px; }
+      .category-card img, .article img, .product-card img { height: 245px; }
+      .newsletter input { max-width: 100%; width: 100%; margin-bottom: 9px; }
+      .newsletter button { width: 100%; }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <a class="logo" href="#home" aria-label="The Glow Journal home">THE GLOW JOURNAL.</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#fashion">Fashion & Style</a>
+      <a href="#beauty">Beauty</a>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#money">Money & Business</a>
+      <a href="#digital-products">Digital Products</a>
+      <a href="#latest">Latest Articles</a>
+    </nav>
+  </header>
 
-<header>
-  <div class="logo">THE GLOW JOURNAL.</div>
+  <main>
+    <section class="hero" id="home">
+      <span class="eyebrow">FASHION • BEAUTY • LIFESTYLE • AMBITION</span>
+      <h1>Discover Your Glow.</h1>
+      <p>Your destination for personal style, beauty discoveries, intentional living and fresh ideas for building your future. Beauty in every detail. Inspiration in every story.</p>
+      <div class="hero-links">
+        <a class="button" href="#latest">Read the Journal</a>
+        <a class="button secondary" href="#digital-products">Explore Digital Products</a>
+      </div>
+    </section>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#fashion">Fashion</a>
-    <a href="#beauty">Beauty</a>
-    <a href="#lifestyle">Lifestyle</a>
-    <a href="#shopping">Shopping</a>
-  </nav>
-</header>
+    <section class="featured" aria-label="Editor's pick">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200" alt="Fashion editorial with friends browsing clothing">
+      <div class="featured-content">
+        <span class="eyebrow">THE EDITOR'S PICK</span>
+        <h2>The Art of Effortless Style</h2>
+        <p>Discover the little details that make an outfit look polished, timeless and effortlessly chic.</p>
+        <a class="read-more" href="#fashion">EXPLORE THE STORY →</a>
+      </div>
+    </section>
 
-<section class="hero" id="home">
-  <span class="eyebrow">FASHION • BEAUTY • LIFESTYLE</span>
+    <section class="section" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title" id="explore-title">Explore The Glow Journal</h2>
+          <p class="section-intro">Find inspiration across the subjects that help you look good, feel good and keep growing.</p>
+        </div>
+      </div>
+      <div class="category-grid">
+        <a class="category-card" href="#fashion">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Carefully styled fashion outfits">
+          <h3>Fashion & Style</h3><p>Outfit inspiration, trends and wardrobe ideas.</p>
+        </a>
+        <a class="category-card" href="#beauty">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Skincare and beauty products">
+          <h3>Beauty & Skincare</h3><p>Beauty discoveries and everyday skincare tips.</p>
+        </a>
+        <a class="category-card" href="#lifestyle">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700" alt="Calm and welcoming lifestyle workspace">
+          <h3>Lifestyle & Wellness</h3><p>Wellness, routines and intentional living.</p>
+        </a>
+        <a class="category-card" href="#money">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Business planning and analytics on a laptop">
+          <h3>Money & Business</h3><p>Ideas for entrepreneurship and money growth.</p>
+        </a>
+        <a class="category-card" href="#digital-products">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=700" alt="Notebook and stationery for planning">
+          <h3>Digital Products</h3><p>Guides, planners and useful digital resources.</p>
+        </a>
+        <a class="category-card" href="#latest">
+          <img src="https://images.unsplash.com/photo-1455390582262-044c0586f3d8?w=700" alt="Notebook and pen ready for writing">
+          <h3>Blog & Latest Articles</h3><p>Fresh stories, tips and journal entries.</p>
+        </a>
+      </div>
+    </section>
 
-  <h1>Discover Your Glow.</h1>
+    <section class="section soft-section" id="fashion">
+      <div class="section-heading"><div>
+        <span class="eyebrow">DRESS WITH CONFIDENCE</span>
+        <h2 class="section-title">Fashion & Style</h2>
+        <p class="section-intro">Explore wearable trends, timeless wardrobe staples and simple ways to make your personal style your own.</p>
+      </div></div>
+      <div class="articles">
+        <article class="article"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700" alt="Modern street style outfit"><span class="eyebrow">STYLE GUIDE</span><h3>How to Build a Timeless Wardrobe</h3><p>Start with versatile essentials and create outfits that work for more occasions.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" alt="Friends choosing fashionable outfits"><span class="eyebrow">FASHION INSPIRATION</span><h3>Everyday Outfit Ideas to Try</h3><p>Easy outfit combinations to help make getting dressed feel effortless.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Neutral clothing and accessories"><span class="eyebrow">THE STYLE EDIT</span><h3>Making Neutrals Feel Anything But Basic</h3><p>Use texture, shape and thoughtful accessories to refresh a simple look.</p></article>
+      </div>
+    </section>
 
-  <p>
-    Your destination for fashion inspiration,
-    beauty discoveries and lifestyle stories.
-    Beauty in every detail. Inspiration in every story.
-  </p>
-</section>
+    <section class="section" id="beauty">
+      <div class="section-heading"><div>
+        <span class="eyebrow">YOUR EVERYDAY GLOW</span>
+        <h2 class="section-title">Beauty & Skincare</h2>
+        <p class="section-intro">Discover approachable beauty ideas, skincare basics and routines that make space for a little self-care.</p>
+      </div></div>
+      <div class="articles">
+        <article class="article"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700" alt="Skincare products arranged on a surface"><span class="eyebrow">SKINCARE</span><h3>A Simple Skincare Routine for Beginners</h3><p>Get familiar with the basics of cleansing, moisturising and sun protection.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700" alt="Makeup brushes and beauty products"><span class="eyebrow">MAKEUP</span><h3>Beauty Essentials for an Everyday Look</h3><p>A simple approach to putting together a practical everyday makeup kit.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Beauty and skincare essentials"><span class="eyebrow">SELF-CARE</span><h3>Making Time for Your Beauty Ritual</h3><p>Small, enjoyable habits that can make your routine feel more intentional.</p></article>
+      </div>
+    </section>
 
-<section class="featured">
-  <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200"
-  alt="Fashion editorial">
+    <section class="section soft-section" id="lifestyle">
+      <div class="section-heading"><div>
+        <span class="eyebrow">LIVE WITH INTENTION</span>
+        <h2 class="section-title">Lifestyle & Wellness</h2>
+        <p class="section-intro">Ideas for creating a life that feels balanced, inspired and meaningful, one everyday choice at a time.</p>
+      </div></div>
+      <div class="articles">
+        <article class="article"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700" alt="Fresh flowers in a bright room"><span class="eyebrow">INSPIRATION</span><h3>Making Everyday Moments Special</h3><p>Find beauty in the small details and create moments worth looking forward to.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Coffee in a welcoming cafe"><span class="eyebrow">DAILY ROUTINES</span><h3>Creating a Morning Routine That Works</h3><p>Build a gentle start to the day around habits that suit your real life.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700" alt="Peaceful wellness and relaxation setting"><span class="eyebrow">WELLNESS</span><h3>Simple Ways to Make Space for Yourself</h3><p>Practical reminders to pause, recharge and give yourself room to grow.</p></article>
+      </div>
+    </section>
 
-  <div class="featured-content">
-    <span class="eyebrow">THE EDITOR'S PICK</span>
+    <section class="section money-section" id="money">
+      <div class="section-heading"><div>
+        <span class="eyebrow">DREAM • PLAN • BUILD</span>
+        <h2 class="section-title">Money & Business</h2>
+        <p class="section-intro">Explore ideas around entrepreneurship, digital work, productivity and building a business with intention.</p>
+      </div></div>
+      <div class="articles">
+        <article class="article"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Business analytics on a computer"><span class="eyebrow">BUSINESS BASICS</span><h3>Turning an Idea Into a Simple Business Plan</h3><p>Organise your idea, audience and first practical steps before you begin.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700" alt="Team planning and working together"><span class="eyebrow">PRODUCTIVITY</span><h3>Planning Your Week Like a Business Owner</h3><p>Use clear priorities and realistic planning to make progress on your goals.</p></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=700" alt="Entrepreneurs discussing a project"><span class="eyebrow">DIGITAL WORK</span><h3>Exploring Opportunities in the Digital Space</h3><p>Learn about different digital skills, services and products you can explore.</p></article>
+      </div>
+    </section>
 
-    <h2>The Art of Effortless Style</h2>
+    <section class="section" id="digital-products">
+      <div class="section-heading"><div>
+        <span class="eyebrow">THE GLOW JOURNAL SHOP</span>
+        <h2 class="section-title">Digital Products</h2>
+        <p class="section-intro">Tools and resources designed to help you plan, learn and move towards your goals.</p>
+      </div></div>
+      <div class="products">
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=700" alt="Notebook and pen representing a digital guide"><div class="product-copy"><h3>Guides & Ebooks</h3><p>Helpful digital guides made to share ideas and practical knowledge.</p></div><a class="button" href="#contact">Product link coming soon</a></article>
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700" alt="Planner and calendar on a desk"><div class="product-copy"><h3>Planners & Organisers</h3><p>Plan your goals, organise your days and keep track of your progress.</p></div><a class="button" href="#contact">Product link coming soon</a></article>
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="Laptop and workspace for digital resources"><div class="product-copy"><h3>Digital Resources</h3><p>Explore useful downloads and resources for work and everyday life.</p></div><a class="button" href="#contact">Product link coming soon</a></article>
+      </div>
+      <p class="note">Your product checkout buttons can be connected to your Payhip product links once you provide those URLs.</p>
+    </section>
 
-    <p>
-      Discover the little details that make an outfit
-      look polished, timeless and effortlessly chic.
-    </p>
+    <section class="section soft-section" id="latest">
+      <div class="section-heading"><div>
+        <span class="eyebrow">FRESH FROM THE JOURNAL</span>
+        <h2 class="section-title">Blog / Latest Articles</h2>
+        <p class="section-intro">A collection of ideas and inspiration from across fashion, beauty, wellness and business.</p>
+      </div></div>
+      <div class="articles">
+        <article class="article"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Fashion wardrobe inspiration"><span class="eyebrow">FASHION & STYLE</span><h3>Small Style Changes That Make a Difference</h3><p>Thoughtful details can help you create a look that feels personal and polished.</p><a class="read-more" href="#fashion">EXPLORE FASHION →</a></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700" alt="Skincare essentials"><span class="eyebrow">BEAUTY & SKINCARE</span><h3>Start With the Basics: A Beauty Routine</h3><p>Keep your routine simple, consistent and suited to your own needs.</p><a class="read-more" href="#beauty">EXPLORE BEAUTY →</a></article>
+        <article class="article"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700" alt="Business analytics on a laptop"><span class="eyebrow">MONEY & BUSINESS</span><h3>Give Your Goals a Plan and a Timeline</h3><p>Turn a big ambition into smaller steps you can work on consistently.</p><a class="read-more" href="#money">EXPLORE BUSINESS →</a></article>
+      </div>
+      <p class="note">These are starter article previews. You can replace them with your own published posts as you create them.</p>
+    </section>
 
-    <a class="read-more" href="#fashion">
-      EXPLORE THE STORY →
-    </a>
-  </div>
-</section>
+    <section class="newsletter" id="contact">
+      <span class="eyebrow">THE GLOW LETTER</span>
+      <h2>A Little Glow in Your Inbox.</h2>
+      <p>Stay inspired with updates from The Glow Journal. The subscription form needs an email marketing service connected before it can collect subscribers.</p>
+      <form onsubmit="event.preventDefault(); alert('Thank you for your interest! The email subscription service still needs to be connected.');">
+        <input type="email" placeholder="Enter your email" aria-label="Your email address" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </section>
+  </main>
 
-<section class="section" id="fashion">
-  <h2 class="section-title">Explore the Edit</h2>
-
-  <div class="category-grid">
-
-    <a class="category-card" href="#fashion">
-      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Fashion">
-      <h3>Fashion</h3>
-    </a>
-
-    <a class="category-card" href="#beauty">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Beauty">
-      <h3>Beauty</h3>
-    </a>
-
-    <a class="category-card" href="#lifestyle">
-      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700" alt="Lifestyle">
-      <h3>Lifestyle</h3>
-    </a>
-
-    <a class="category-card" href="#shopping">
-      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700" alt="Shopping">
-      <h3>Shopping Guides</h3>
-    </a>
-
-  </div>
-</section>
-
-<section class="section" id="beauty">
-  <h2 class="section-title">The Latest Glow</h2>
-
-  <div class="articles">
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700" alt="Fashion outfit">
-
-      <span class="eyebrow">FASHION</span>
-      <h3>How to Build a Timeless Wardrobe</h3>
-
-      <p>Essential pieces and styling ideas that make getting dressed easier.</p>
-
-      <a class="read-more" href="#fashion">READ MORE →</a>
-    </article>
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700" alt="Skincare products">
-
-      <span class="eyebrow">BEAUTY</span>
-      <h3>A Simple Skincare Routine for Beginners</h3>
-
-      <p>Discover the basics of building a skincare routine that works for you.</p>
-
-      <a class="read-more" href="#beauty">READ MORE →</a>
-    </article>
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700" alt="Lifestyle inspiration">
-
-      <span class="eyebrow">LIFESTYLE</span>
-      <h3>Little Habits for a More Beautiful Life</h3>
-
-      <p>Simple everyday changes that make life feel more intentional.</p>
-
-      <a class="read-more" href="#lifestyle">READ MORE →</a>
-    </article>
-
-  </div>
-</section>
-
-<section class="shopping" id="shopping">
-  <h2>The Glow Shopping Edit</h2>
-
-  <p>
-    Discover our favourite fashion finds, beauty
-    essentials and everyday must-haves.
-  </p>
-
-  <a href="#beauty" class="button">EXPLORE OUR PICKS</a>
-</section>
-
-<section class="section" id="lifestyle">
-  <h2 class="section-title">Living Beautifully</h2>
-
-  <div class="articles">
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700" alt="Flowers">
-
-      <span class="eyebrow">INSPIRATION</span>
-      <h3>Making Everyday Moments Special</h3>
-
-      <p>Find beauty in the small details of everyday living.</p>
-    </article>
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Coffee">
-
-      <span class="eyebrow">LIFESTYLE</span>
-      <h3>Creating Your Perfect Morning Routine</h3>
-
-      <p>Start your mornings with more intention and inspiration.</p>
-    </article>
-
-    <article class="article">
-      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700" alt="Friends">
-
-      <span class="eyebrow">LIVING</span>
-      <h3>Finding Inspiration in Everyday Life</h3>
-
-      <p>Ideas for making your days more meaningful.</p>
-    </article>
-
-  </div>
-</section>
-
-<section class="newsletter">
-  <span class="eyebrow">THE GLOW LETTER</span>
-
-  <h2>A Little Glow in Your Inbox.</h2>
-
-  <p>Get the latest fashion, beauty and lifestyle stories.</p>
-
-  <form onsubmit="event.preventDefault(); alert('Thank you for subscribing! Connect an email service to receive subscriptions.');">
-    <input type="email" placeholder="Enter your email" required>
-    <button type="submit">SUBSCRIBE</button>
-  </form>
-</section>
-
-<footer>
-  <div class="logo">THE GLOW JOURNAL.</div>
-
-  <p>Fashion. Beauty. Lifestyle.</p>
-
-  <p>© 2026 The Glow Journal. All rights reserved.</p>
-</footer>
-
+  <footer>
+    <a class="logo" href="#home">THE GLOW JOURNAL.</a>
+    <p>Fashion. Beauty. Lifestyle. Business.</p>
+    <div class="footer-links">
+      <a href="#fashion">Fashion</a><a href="#beauty">Beauty</a><a href="#lifestyle">Lifestyle</a><a href="#money">Business</a><a href="#digital-products">Digital Products</a><a href="#latest">Latest Articles</a>
+    </div>
+    <p>© 2026 The Glow Journal. All rights reserved.</p>
+  </footer>
 </body>
 </html>
